@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.npm-cache/
+data/*.db
+data/*.db-*
+data/uploads/
+playwright-report/
+test-results/
+coverage/
+.env
+.env.local
+*.log
+tsconfig.tsbuildinfo

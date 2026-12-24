@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f4f2ed;
+  --canvas: #f8f7f3;
+  --surface: #fffefa;
+  --ink: #17231f;
+  --muted: #66736e;
+  --line: #dedbd2;
+  --brand: #0d6b60;
+  --brand-dark: #084c45;
+  --coral: #e86f51;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(13, 107, 96, 0.055), transparent 28rem),
+    radial-gradient(circle at 92% 12%, rgba(232, 111, 81, 0.055), transparent 26rem),
+    var(--paper);
+  font-family: Aptos, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  color: #fff;
+  background: var(--brand);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(23, 35, 31, 0.22);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 35, 31, 0.36);
+  background-clip: padding-box;
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-line/80 bg-surface shadow-soft;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[28px];
+  }
+
+  .section-title {
+    @apply text-lg font-semibold tracking-[-0.02em] text-ink;
+  }
+
+  .input-base {
+    @apply h-10 w-full rounded-xl border border-line bg-white/80 px-3 text-sm text-ink shadow-sm outline-none transition placeholder:text-muted/60 hover:border-ink/25 focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .textarea-base {
+    @apply min-h-24 w-full resize-y rounded-xl border border-line bg-white/80 px-3 py-2.5 text-sm leading-6 text-ink shadow-sm outline-none transition placeholder:text-muted/60 hover:border-ink/25 focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .select-base {
+    @apply input-base appearance-none bg-[length:16px_16px] bg-[right_10px_center] bg-no-repeat pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2366736e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .table-shell {
+    @apply overflow-hidden rounded-2xl border border-line/80 bg-surface shadow-soft;
+  }
+
+  .table-base {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .table-base thead {
+    @apply bg-canvas/85 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted;
+  }
+
+  .table-base th {
+    @apply whitespace-nowrap px-4 py-3 font-semibold;
+  }
+
+  .table-base td {
+    @apply border-t border-line/70 px-4 py-3.5 align-middle;
+  }
+
+  .table-base tbody tr {
+    @apply transition-colors hover:bg-brand-pale/40;
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(23, 35, 31, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 35, 31, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(23, 35, 31, 0.13) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .glass {
+    @apply border border-white/70 bg-surface/85 backdrop-blur-xl;
+  }
+}
+
+.path-flow {
+  stroke-dasharray: 8 8;
+  animation: flow-dash 1.4s linear infinite;
+}
+
+.panel-paused *,
+.panel-paused *::before,
+.panel-paused *::after {
+  animation-play-state: paused !important;
+}
+
+.prose-tight p + p {
+  margin-top: 0.7rem;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
